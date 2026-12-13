@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src https://*.libsyn.com https://dts.podtrac.com; object-src 'none'; base-uri 'none'">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Listen to All-In with Chamath’s solo turns skipped. Switch to the original at any point.">
+<meta property="og:site_name" content="All-In Minus One">
+<link rel="canonical" href="https://genius-bb.github.io/all-in-minus-one/">
+<meta property="og:url" content="https://genius-bb.github.io/all-in-minus-one/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="All-In Minus One · dr.brunimir">
+<meta property="og:description" content="Listen to All-In with Chamath’s solo turns skipped. Switch back to the original whenever you want.">
+<meta property="og:image" content="https://genius-bb.github.io/all-in-minus-one/app/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="app/share.css">
+<title>All-In Minus One · dr.brunimir</title>
+<link rel="stylesheet" href="app/style.css">
+<link rel="icon" href="app/icon.svg">
+<script src="app/library.js" defer></script>
+<script src="app/links.js" defer></script>
+<script src="app/play.js" defer></script>
+<script src="app/share.js" defer></script>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="i-play" viewBox="0 0 24 24"><path d="M6.8 4.3Q6.8 2 9 3.3L21 10.8Q22.65 12 21 13.2L9 20.7Q6.8 22 6.8 19.7Z" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7.8 5v14M16.2 5v14" stroke-width="4.5"/></symbol>
+ <symbol id="i-skip" viewBox="0 0 24 24"><path d="m4 6 9 6-9 6Zm13.5 0v12" stroke-width="2.1"/></symbol>
+ <symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 14V10m4.5 8V6M12 21V3m4.5 13V8m4.5 6v-4"/></symbol>
+ <symbol id="i-volume" viewBox="0 0 24 24"><path d="M11 4 6 9H3v6h3l5 5zM15 8q4 4 0 8M18 5q7 7 0 14"/></symbol>
+ <symbol id="i-muted" viewBox="0 0 24 24"><path d="M11 4 6 9H3v6h3l5 5zM16 9l6 6" /><path d="m16 15 6-6"/></symbol>
+ <symbol id="i-back" viewBox="0 0 32 32"><path d="M7 9a11.5 11.5 0 1 1-2.1 12M7 3v6h6" stroke-width="2"/><text x="16" y="21" text-anchor="middle" font-size="11.5" stroke="none" fill="currentColor" font-weight="650">15</text></symbol>
+ <symbol id="i-next" viewBox="0 0 32 32"><path d="M25 9a11.5 11.5 0 1 0 2.1 12M25 3v6h-6" stroke-width="2"/><text x="16" y="21" text-anchor="middle" font-size="11.5" stroke="none" fill="currentColor" font-weight="650">15</text></symbol>
+ <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+ <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 5h7l2 3h9v11H3z"/></symbol>
+ <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+</svg>
+<header>
+ <div class="bar">
+  <div class="brand"><img src="app/icon.svg" alt="" width="37" height="37"><div class="wordmark"><span>All-In Minus One</span><small>by dr.brunimir</small></div></div>
+  <div id="right">
+  </div>
+ </div>
+</header>
+<main>
+ <div id="notice" role="status" hidden><div id="statusText"></div><progress id="progress" max="100" hidden></progress><button id="dismiss" aria-label="Dismiss"><svg><use href="#i-close"/></svg></button></div>
+
+ <div id="player" hidden>
+  <section class="deck">
+   <div class="art"><img src="app/cover.svg" alt="All-In Podcast"><span id="artNo"></span></div>
+   <div class="now">
+    <div class="meta"><strong id="number"></strong><span id="date"></span></div>
+    <h1 id="title"></h1>
+    <div class="versions">
+     <div role="group" class="switch" aria-label="Playback version">
+      <button id="cut" aria-pressed="true"><svg><use href="#i-skip"/></svg>Skip Chamath</button>
+      <button id="original" aria-pressed="false"><svg><use href="#i-sound"/></svg>Original</button>
+     </div>
+     <span id="saving"></span>
+    </div>
+    <div class="timeline">
+      <canvas aria-hidden="true" id="wave"></canvas>
+      <input id="seek" aria-label="Seek" type="range" min="0" step=".05" value="0" max="1">
+      <span id="preview" hidden></span>
+    </div>
+    <div class="timestamps"><span id="elapsed">0:00</span><span id="runtime"></span></div>
+    <div class="transport">
+     <div class="rateWrap"><button id="rateBtn" title="Playback speed" aria-label="Change playback speed" aria-expanded="false">1×</button><div id="rates" hidden></div></div>
+     <div class="group"><button class="jump" id="rewind" title="Back 15 seconds (←)" aria-label="Back 15 seconds"><svg><use href="#i-back"/></svg></button>
+      <button id="play" aria-label="Play" title="Play (Space)"><svg><use href="#i-play"/></svg></button>
+      <button class="jump" id="forward" title="Forward 15 seconds (→)" aria-label="Forward 15 seconds"><svg><use href="#i-next"/></svg></button>
+     </div>
+     <button id="volume" aria-label="Mute" title="Mute"><svg><use href="#i-volume"/></svg></button>
+    </div>
+   </div>
+  </section>
+  <section class="details">
+   <div class="tabs">
+    <button id="chaptersTab" aria-pressed="true">Chapters</button>
+    <button id="cutsTab" aria-pressed="false">Skipped sections <span id="count"></span></button>
+   </div>
+   <div id="chapters"></div>
+   <div id="cuts" hidden></div>
+  </section>
+  <footer><span>Independent player. Audio streams from All-In. Overlapping voices stay in the mix.</span><a id="publisher" target="_blank" rel="noopener">Original episode</a></footer>
+ </div>
+</main>
+<audio id="audio" preload="none"></audio>
+</body></html>

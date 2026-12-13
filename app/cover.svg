@@ -1,0 +1,37 @@
+<svg viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<defs>
+ <linearGradient id="red" x2=".25" y2="1"><stop stop-color="#ff6435"/><stop offset="1" stop-color="#f54820"/></linearGradient>
+ <linearGradient id="ink" x2=".52" y2="1"><stop stop-color="#131418"/><stop offset=".48" stop-color="#28272a"/><stop offset="1" stop-color="#16171a"/></linearGradient>
+ <radialGradient id="groove"><stop offset="0" stop-color="#111"/><stop offset="1" stop-color="#383637"/></radialGradient>
+ <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".73" numOctaves="3" stitchTiles="stitch"/></filter>
+ <g id="disk">
+  <circle r="260" fill="url(#ink)" stroke="#ff5c30" stroke-width="6"/>
+  <g stroke="#6c6b6b" fill="none" stroke-width="1.4" opacity=".61">
+   <circle r="250"/><circle r="246"/><circle r="242"/><circle r="238"/><circle r="234"/><circle r="230"/>
+   <circle r="224"/><circle r="220"/><circle r="216"/><circle r="212"/><circle r="208"/><circle r="204"/>
+   <circle r="198"/><circle r="194"/><circle r="190"/><circle r="186"/><circle r="182"/><circle r="178"/>
+   <circle r="172"/><circle r="168"/><circle r="164"/><circle r="160"/><circle r="156"/><circle r="152"/>
+   <circle r="146"/><circle r="142"/><circle r="138"/><circle r="134"/><circle r="130"/><circle r="126"/>
+   <circle r="120"/><circle r="116"/><circle r="112"/>
+  </g>
+  <path d="M-248 -58Q-233 -119 -182 -178L0 0 248 58Q233 119 182 178Z" fill="#fff" opacity=".055"/>
+  <circle r="98" fill="#f9ecd5"/><circle r="79" fill="none" stroke="#101115" stroke-width="2"/>
+  <circle r="23" fill="#f8542a"/><circle r="9" fill="#111015"/>
+  <g fill="#1c1b1e" transform="translate(-25 -59) skewX(-18)"><path d="M0 0h10v23H0zm17 0h10v23H17zm17 0h10v23H34z"/></g>
+ </g>
+</defs>
+<rect width="600" height="600" fill="url(#red)"/>
+<g fill="#16171a" font-family="Helvetica Neue,Arial,sans-serif" font-weight="900">
+ <g transform="translate(33 46) scale(.967 1)">
+ <path fill-rule="evenodd" d="M1 144 48 0h59l46 144h-48l-6-25H54l-7 25zm61-57h29L77 32zM156 144V0h44v107h57v37zm108 0V0h44v107h57v37zm63-52V59h60v33zm70 52V0h44v144zm55 0V0h43l39 72V0h41v144h-43l-39-72v72z" transform="scale(.958 1)"/>
+ </g>
+ <text x="35" y="224" font-size="21" letter-spacing="9">PODCAST</text>
+ <path d="M239 216H561" stroke="#16171a" stroke-width="2"/>
+</g>
+<g transform="rotate(-12 300 411)">
+ <use xlink:href="#disk" transform="translate(282 470) scale(.99 .385)"/>
+ <use xlink:href="#disk" transform="translate(301 414) scale(.99 .385)"/>
+ <use xlink:href="#disk" transform="translate(320 358) scale(.99 .385)"/>
+</g>
+<rect width="600" height="600" filter="url(#paper)" opacity=".105" style="mix-blend-mode:multiply"/>
+</svg>

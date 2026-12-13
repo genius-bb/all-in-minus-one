@@ -1,0 +1,46 @@
+#share{font-size:14px;font-weight:570;min-height:39px;padding:0 15px;border:1px solid #cdcfc7;border-radius:22px;gap:8px;white-space:nowrap}
+#share svg{width:17px;height:17px}
+#share:hover{border-color:#9c9e96;background:#f1f0eb;color:var(--ink)}
+#shareDialog{color:var(--ink);width:min(calc(100vw - 32px),445px);background:var(--paper);padding:25px;border:0;border-radius:18px;box-shadow:0 24px 95px #17100030}
+#shareDialog::backdrop{background:#1415126e;backdrop-filter:blur(3px)}
+#shareDialog h2{font-size:24px;letter-spacing:-.035em;margin:0}
+#shareDialog .topRow,#linkBox,#timeRow{display:flex;align-items:center;gap:10px}
+#shareDialog .topRow{justify-content:space-between}
+#closeShare{width:36px;height:36px;border-radius:18px;background:#eae9e3}
+#shareDescription{color:#555754;line-height:1.45;margin:12px 0 20px}
+#timeRow{cursor:pointer;font-size:15px;margin:0 0 16px}
+#useTime{width:17px;height:17px;accent-color:var(--red);margin:0}
+#linkValue{font-size:16px;background:white;padding:10px 12px;border-radius:9px;border:1px solid #cbcaca;min-width:0;width:100%;height:44px;color:var(--ink);text-overflow:ellipsis}
+#copyLink,#systemShare{padding:0 15px;border-radius:9px;min-height:44px;font-size:15px;font-weight:580;white-space:nowrap}
+#copyLink{background:var(--ink);color:white;min-width:104px}
+#copyLink:hover{background:#444}
+#systemShare{width:100%;margin-top:12px;background:#eae9e3}
+#copyFeedback{margin:12px 0 0;color:var(--deep);font-size:14px}
+#copyFeedback:empty{display:none}
+@media(max-width:540px){#right{gap:12px}#share{min-height:36px;padding:0 12px}#library{max-width:78px}#shareDialog{padding:20px}#check span{display:none}}
+
+.brand{gap:11px;letter-spacing:-.045em;white-space:nowrap}
+.brand img{width:39px;height:39px}
+.wordmark{display:flex;flex-direction:column;align-items:flex-start;line-height:1.02;gap:4px}
+.wordmark span{font-size:1.43rem;font-weight:740}
+.wordmark small{color:#686863;font-size:.83rem;letter-spacing:.005em;font-weight:490}
+@media(max-width:730px){
+  .bar{height:74px}
+  .wordmark span{font-size:1.21rem}
+  .wordmark small{font-size:.78rem}
+  .brand img{width:34px;height:34px}
+  .brand{gap:9px}
+  #library:not([hidden]){position:absolute;top:78px;right:20px;max-width:90px}
+}
+@media(max-width:405px){
+  .bar{width:calc(100% - 28px)}
+  .brand{gap:6px}
+  .wordmark span{font-size:1.12rem}
+  .brand img{width:30px;height:30px}
+  #share{font-size:14px;padding:0 10px;gap:5px}
+}
+@media(max-width:351px){
+  .wordmark span{font-size:1.03rem}
+  .brand img{width:27px;height:27px}
+  #share svg{display:none}
+}
